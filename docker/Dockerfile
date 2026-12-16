@@ -1,5 +1,5 @@
 # Build binaries 
-FROM golang:1.27.4-alpine3.24 AS builder
+FROM golang:1.27.5-alpine3.25 AS builder
 
 ENV MINIO_VERSION=RELEASE.2025-10-15T17-29-55Z
 ENV MC_VERSION=RELEASE.2025-08-13T08-35-41Z
@@ -12,7 +12,7 @@ WORKDIR /workspace
 # Clone & build MinIO
 RUN git clone --depth=1 --branch ${MINIO_VERSION} https://github.com/Netcracker/minio.git && \
     cd minio && \
-    go mod edit -go=1.27 -toolchain=go1.27.4 \
+    go mod edit -go=1.27 -toolchain=go1.27.5 \
       -require=golang.org/x/crypto@v0.61.0 \ 
       -require=github.com/go-jose/go-jose/v4@v4.1.9 \
       -require=go.opentelemetry.io/otel/sdk@v1.48.0 \
@@ -38,7 +38,7 @@ RUN git clone --depth=1 --branch ${MINIO_VERSION} https://github.com/Netcracker/
 # Clone & build mc
 RUN git clone --depth=1 --branch ${MC_VERSION} https://github.com/minio/mc.git && \
     cd mc && \
-    go mod edit -go=1.27 -toolchain=go1.27.4 \
+    go mod edit -go=1.27 -toolchain=go1.27.5 \
       -require=golang.org/x/crypto@v0.57.0 \
       -require=google.golang.org/grpc@v1.84.0 \
       -require=github.com/prometheus/prometheus@v0.313.0-rc.1 \
